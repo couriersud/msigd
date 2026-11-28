@@ -162,6 +162,11 @@ static bool write_verified(series_t series, const std::string &opt)
 	static const std::vector<std::pair<series_t, std::string>> verified =
 	{
 		{ MPG491C, "protect_notice" },
+		{ MPG491C, "pixel_shift" },
+		{ MPG491C, "static_screen_detection" },
+		{ MPG491C, "multi_logo_detection" },
+		{ MPG491C, "taskbar_detection" },
+		{ MPG491C, "boundary_detection" },
 	};
 	for (auto &v : verified)
 		if ((v.first & series) && v.second == opt)
@@ -622,11 +627,11 @@ static std::vector<setting_t *> settings(
 	new setting_t(ALL,                     "00170", "frequency"),   // returns 060
 
 	// OLED Care, MPG 491CQP. Codes found by reading the 00;xx group while
-	// changing each option on the OSD. Pixel shift 0 is assumed to be off.
+	// changing each option on the OSD. Pixel shift is slow 0, normal 1, fast 2 (slow from the OSD order).
 	// 00;10/11, 00;21-23 (static screen sub-options), 00;30, 00;51/61/71
 	// (reducing levels) and 00;40-42 are not mapped yet; 00;4x replies empty
 	// and may be panel protect, which starts a refresh cycle. Leave it alone.
-	new setting_t(MPG491C,                 "00;00", "pixel_shift", {"off", "normal", "fast"}),
+	new setting_t(MPG491C,                 "00;00", "pixel_shift", {"slow", "normal", "fast"}),
 	new setting_t(MPG491C,                 "00;20", "static_screen_detection", {"off", "on"}),
 	new setting_t(MPG491C,                 "00;50", "multi_logo_detection", {"off", "on"}),
 	new setting_t(MPG491C,                 "00;60", "taskbar_detection", {"off", "on"}),
