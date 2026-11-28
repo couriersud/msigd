@@ -115,6 +115,7 @@ information by opening an issue.
 | MAG322CR      | ?        | ?             | ?     |   ?  | ?              | |
 | MPG341CQRV    | ?        | ?             | ?     |   ?  | ?              | |
 | MD272QP       | ?        | Partial 3)    | "V51" | "00\\x85" | ?         |[Manual](https://download.msi.com/archive/mnu_exe/monitor/Modern_MD272P_MD272PW_MD272QP_MD272QPW_MD272QP_Ultramarinev1.2_English.pdf)|
+| MPG491CQP     | ?        | Partial       | "V70" | "00\\x9b" | QD-OLED   | |
 
 1) Mystic support is not working. Has 12 lights - Steel series interface? 
 2) Currently only query possible until feedback is given on issue #43
@@ -238,14 +239,13 @@ available on here: [Documentation on askubuntu](https://askubuntu.com/questions/
 
 In a nutshell: 
 
-* Ensure that your system has a group `plugdev` and that the current user is a member of the `plugdev` group.
-
-* Create `/etc/udev/rules.d/51-msi-gaming-device.rules`:
+* Copy `udev/70-msi-gaming-device.rules` to `/etc/udev/rules.d/`. It grants
+  the logged-in user access through `uaccess`, so no `plugdev` group is needed
+  (Arch has none, and udev ignores a rule that names a missing group):
 
 ```
-# Allow access to members of plugdev - both for usb and hidraw access
-SUBSYSTEM=="usb", ATTR{idVendor}=="1462", ATTR{idProduct}=="3fa4", GROUP="plugdev", TAG+="uaccess"
-KERNEL=="hidraw*", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="3fa4", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1462", ATTR{idProduct}=="3fa4", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="3fa4", TAG+="uaccess"
 ```
 * Execute
 
