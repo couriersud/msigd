@@ -604,6 +604,18 @@ static std::vector<setting_t *> settings(
 		"user", "adobe_rgb", "dci_p3", "srgb", "hdr", "cinema", "reader", "bw", "dicom", "eyecare", "cal1", "cal2", "cal3"}),
 	new setting_t(ALL,                     "00130", "serial"), // returns 13 blanks
 	new setting_t(ALL,                     "00170", "frequency"),   // returns 060
+
+	// OLED Care, MPG 491CQP. Codes found by reading the 00;xx group while
+	// changing each option on the OSD. Pixel shift 0 is assumed to be off.
+	// 00;10/11, 00;21-23 (static screen sub-options), 00;30, 00;51/61/71
+	// (reducing levels) and 00;40-42 are not mapped yet; 00;4x replies empty
+	// and may be panel protect, which starts a refresh cycle. Leave it alone.
+	new setting_t(MPG491C,                 "00;00", "pixel_shift", {"off", "normal", "fast"}),
+	new setting_t(MPG491C,                 "00;20", "static_screen_detection", {"off", "on"}),
+	new setting_t(MPG491C,                 "00;50", "multi_logo_detection", {"off", "on"}),
+	new setting_t(MPG491C,                 "00;60", "taskbar_detection", {"off", "on"}),
+	new setting_t(MPG491C,                 "00;70", "boundary_detection", {"off", "on"}),
+	new setting_t(MPG491C,                 "00;90", "protect_notice", {"auto", "usage_24h"}),
 	new setting_t(PS341WU, READ,           "00180", "quick_charge", {"off", "on"}),  // returns 56006 on MAG, 000 on PS341WU
 
 	new setting_t(MAG321CURV | MAG321CQR | MAG272GRP | MAG271CQR | MAG241GRP | MAG274QRFQD | MAG274QRFQD16 | MAG274R | MPG | MAG321QR | MAG251RX | MAG274QRX,
