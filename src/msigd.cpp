@@ -169,6 +169,8 @@ static bool write_verified(series_t series, const std::string &opt)
 		{ MPG491C, "boundary_detection" },
 		{ MPG491C, "color_preset" },
 		{ MPG491C, "game_mode" },
+		{ MPG491C, "input" },
+		{ MPG491C, "kvm" },
 	};
 	for (auto &v : verified)
 		if ((v.first & series) && v.second == opt)
