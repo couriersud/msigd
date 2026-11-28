@@ -154,6 +154,22 @@ static std::vector<identity_t> known_models =
 	{ MPG491C,           "00\x9b", "V70", "MPG491CQP", LT_NONE, true },          // MPG 491CQP QD-OLED                    // MAG274QRF-QD FW.011
 };
 
+// Settings whose writes have been checked on a model that is otherwise
+// read-only (identity_t::ro). Add one only after writing it and reading it
+// back on the real monitor.
+static bool write_verified(series_t series, const std::string &opt)
+{
+	static const std::vector<std::pair<series_t, std::string>> verified =
+	{
+		{ MPG491C, "protect_notice" },
+	};
+	for (auto &v : verified)
+		if ((v.first & series) && v.second == opt)
+			return true;
+	return false;
+}
+
+
 enum encoding_t
 {
 	ENC_INT,
@@ -1796,8 +1812,11 @@ int main (int argc, char **argv)
 		if ((series.series == QUERYONLY) && set_encoded.size() > 0)
 			return error(E_SYNTAX, "Unknown monitor - write access disabled");
 
-		if (series.ro && set_encoded.size() > 0)
-			return error(E_SYNTAX, "Tests missing - write access disabled");
+		// A read-only model may still write the settings that have been
+		// verified on it, one at a time, by writing and reading back.
+		for (auto &s : set_encoded)
+			if (series.ro && !write_verified(series.series, s.first->m_opt))
+				return error(E_SYNTAX, "Tests missing - write access disabled");
 
 		// Check filters
 		if (query)
