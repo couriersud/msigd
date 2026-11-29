@@ -1,0 +1,7 @@
+#
+# Let the logged-in user talk to MSI gaming monitors (1462:3fa4) over USB and
+# hidraw. uaccess works on systemd distributions without a plugdev group
+# (Arch has none, and a GROUP= naming a missing group voids the rule there).
+#
+SUBSYSTEM=="usb", ATTR{idVendor}=="1462", ATTR{idProduct}=="3fa4", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="3fa4", TAG+="uaccess"
